@@ -1,0 +1,1108 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daygrid — Month Calendar</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="751ff19f051d0e2b===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-soft': '#E3F9E7',
+        'on-primary-soft': '#003916',
+        'secondary-soft': '#E9F5E9',
+        'on-secondary-soft': '#14371D',
+        'tertiary-soft': '#FFECEE',
+        'on-tertiary-soft': '#630A25',
+        'light-primary': '#00652C',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#15803D',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#436648',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C4EDC6',
+        'light-on-secondary-container': '#14371D',
+        'light-tertiary': '#97344A',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFD9DD',
+        'light-on-tertiary-container': '#630A25',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F6FBF2',
+        'light-on-background': '#181D17',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#F0F5EC',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F0F5EC',
+        'light-surface-container': '#EAEFE6',
+        'light-surface-container-high': '#E4EAE1',
+        'light-surface-container-highest': '#DFE4DB',
+        'light-on-surface': '#181D17',
+        'light-on-surface-variant': '#3F493F',
+        'light-outline': '#6E796D',
+        'light-outline-variant': '#BECABC',
+        'light-inverse-surface': '#2C322C',
+        'light-inverse-on-surface': '#EDF2E9',
+        'dark-primary': '#79DB8D',
+        'dark-on-primary': '#003916',
+        'dark-primary-container': '#15803D',
+        'dark-on-primary-container': '#D3FFD5',
+        'dark-secondary': '#A9D0AB',
+        'dark-on-secondary': '#14371D',
+        'dark-secondary-container': '#2E5134',
+        'dark-on-secondary-container': '#C4EDC6',
+        'dark-tertiary': '#FFB2BD',
+        'dark-on-tertiary': '#630A25',
+        'dark-tertiary-container': '#B64C62',
+        'dark-on-tertiary-container': '#FFF1F1',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0F1510',
+        'dark-on-background': '#DFE4DB',
+        'dark-surface': '#0F1510',
+        'dark-surface-dim': '#0A0F0A',
+        'dark-surface-container-lowest': '#0A0F0A',
+        'dark-surface-container-low': '#181D17',
+        'dark-surface-container': '#1B211B',
+        'dark-surface-container-high': '#262B26',
+        'dark-surface-container-highest': '#313630',
+        'dark-on-surface': '#DFE4DB',
+        'dark-on-surface-variant': '#BECABC',
+        'dark-outline': '#889487',
+        'dark-outline-variant': '#3F493F',
+        'dark-inverse-surface': '#DFE4DB',
+        'dark-inverse-on-surface': '#2C322C',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-2xs': '2px',
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-primary-soft selection:text-on-primary-soft">
+
+  <!-- Root App Shell (min-h-screen per layout rule) -->
+  <div class="min-h-screen flex flex-col bg-light-surface">
+
+    <!-- Top Utility Header -->
+    <header class="sticky top-0 z-20 h-14 px-gutter-lg bg-light-surface border-b border-light-outline-variant flex items-center justify-between gap-gutter-lg">
+      <!-- Left: Brand & Month Nav -->
+      <div class="flex items-center gap-gutter-md min-w-0">
+        <button id="toggle-sidebar-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle calendar sidebar" class="inline-flex items-center justify-center w-9 h-9 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-md">menu</span>
+        </button>
+
+        <div class="flex items-center gap-gutter-sm pr-gutter-sm">
+          <div class="w-8 h-8 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-md">calendar_month</span>
+          </div>
+          <span class="font-headline text-title-md text-light-on-surface tracking-tight" data-design-text-token="title-md">Daygrid</span>
+        </div>
+
+        <div class="h-5 w-px bg-light-outline-variant hidden sm:block"></div>
+
+        <button id="today-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center h-9 px-gutter-md rounded-md bg-light-surface text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Today</span>
+        </button>
+
+        <div class="flex items-center gap-gutter-xs">
+          <button id="prev-month-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Previous month" class="inline-flex items-center justify-center w-9 h-9 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md">chevron_left</span>
+          </button>
+          <button id="next-month-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Next month" class="inline-flex items-center justify-center w-9 h-9 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-title-md">chevron_right</span>
+          </button>
+        </div>
+
+        <h1 id="current-month-label" class="font-headline text-headline-md text-light-on-surface whitespace-nowrap" data-design-text-token="headline-md">
+          December 2026
+        </h1>
+      </div>
+
+      <!-- Right: Search, View Switcher, Create -->
+      <div class="flex items-center gap-gutter-md">
+        <div class="relative hidden lg:flex items-center w-60">
+          <span class="material-symbols-outlined text-title-sm text-light-on-surface-variant absolute left-gutter-md pointer-events-none" aria-hidden="true">search</span>
+          <input id="search-input" type="search" placeholder="Search events &amp; tasks" aria-label="Search events and tasks" class="w-full pl-9 pr-gutter-md py-gutter-xs rounded-md border border-light-outline-variant bg-light-surface-container-low text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-sm focus:bg-light-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+        </div>
+
+        <!-- View Switcher -->
+        <div class="hidden md:flex items-center p-gutter-xs rounded-md bg-light-surface-container-low border border-light-outline-variant gap-gutter-xs" role="group" aria-label="Calendar view">
+          <button type="button" data-view="month" aria-pressed="true" class="px-gutter-md py-gutter-xs rounded-sm bg-light-surface text-light-primary border border-light-outline-variant font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">Month</span>
+          </button>
+          <button type="button" data-view="week" aria-pressed="false" class="px-gutter-md py-gutter-xs rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">Week</span>
+          </button>
+          <button type="button" data-view="day" aria-pressed="false" class="px-gutter-md py-gutter-xs rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-md">Day</span>
+          </button>
+        </div>
+
+        <button id="open-create-modal-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-md bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-title-sm" aria-hidden="true">add</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Create</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Tri-Zone Body -->
+    <div class="flex-1 flex min-h-0">
+
+      <!-- Left Collapsible Sidebar -->
+      <aside id="left-sidebar" class="w-52 shrink-0 bg-light-surface-container-low border-r border-light-outline-variant p-gutter-md hidden md:flex flex-col gap-gutter-xl">
+        <!-- Mini Calendar -->
+        <section aria-label="Mini month calendar" class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <h2 id="mini-month-label" class="font-headline text-title-sm text-light-on-surface" data-design-text-token="title-sm">December 2026</h2>
+            <div class="flex items-center gap-gutter-xs">
+              <button id="mini-prev-btn" type="button" aria-label="Previous mini month" class="w-6 h-6 inline-flex items-center justify-center rounded-sm text-light-on-surface-variant hover:bg-light-surface-container">
+                <span class="material-symbols-outlined text-body-md">chevron_left</span>
+              </button>
+              <button id="mini-next-btn" type="button" aria-label="Next mini month" class="w-6 h-6 inline-flex items-center justify-center rounded-sm text-light-on-surface-variant hover:bg-light-surface-container">
+                <span class="material-symbols-outlined text-body-md">chevron_right</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-7 text-center gap-y-gutter-xs">
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">S</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">M</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">T</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">W</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">T</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">F</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">S</span>
+          </div>
+          <div id="mini-calendar-grid" class="grid grid-cols-7 text-center gap-y-gutter-xs tabular-nums">
+            <!-- Populated by JS -->
+          </div>
+        </section>
+
+        <div class="h-px bg-light-outline-variant"></div>
+
+        <!-- My Calendars Filter -->
+        <fieldset data-component-id="checkbox-group" data-component-type="checkbox" data-component-variant="group" class="flex flex-col gap-gutter-sm">
+          <legend class="font-headline text-title-sm text-light-on-surface mb-gutter-xs" data-design-text-token="title-sm">My calendars</legend>
+
+          <label class="flex items-center justify-between gap-gutter-sm py-gutter-xs px-gutter-sm rounded-sm hover:bg-light-surface-container cursor-pointer transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <input type="checkbox" class="cal-filter w-4 h-4 rounded-sm border-light-primary text-light-primary focus:ring-light-primary" value="work" checked>
+              <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Work &amp; Team</span>
+            </span>
+            <span class="w-2.5 h-2.5 rounded-full bg-light-primary-container shrink-0" aria-hidden="true"></span>
+          </label>
+
+          <label class="flex items-center justify-between gap-gutter-sm py-gutter-xs px-gutter-sm rounded-sm hover:bg-light-surface-container cursor-pointer transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <input type="checkbox" class="cal-filter w-4 h-4 rounded-sm border-light-secondary text-light-secondary focus:ring-light-secondary" value="study" checked>
+              <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Study &amp; Classes</span>
+            </span>
+            <span class="w-2.5 h-2.5 rounded-full bg-light-secondary shrink-0" aria-hidden="true"></span>
+          </label>
+
+          <label class="flex items-center justify-between gap-gutter-sm py-gutter-xs px-gutter-sm rounded-sm hover:bg-light-surface-container cursor-pointer transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <input type="checkbox" class="cal-filter w-4 h-4 rounded-sm border-light-tertiary text-light-tertiary focus:ring-light-tertiary" value="personal" checked>
+              <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Personal</span>
+            </span>
+            <span class="w-2.5 h-2.5 rounded-full bg-light-tertiary shrink-0" aria-hidden="true"></span>
+          </label>
+
+          <label class="flex items-center justify-between gap-gutter-sm py-gutter-xs px-gutter-sm rounded-sm hover:bg-light-surface-container cursor-pointer transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <input type="checkbox" id="show-tasks-filter" class="w-4 h-4 rounded-sm border-light-outline text-light-on-surface focus:ring-light-primary" value="tasks" checked>
+              <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Daily tasks</span>
+            </span>
+            <span class="material-symbols-outlined text-body-md text-light-on-surface-variant" aria-hidden="true">check_box</span>
+          </label>
+        </fieldset>
+
+        <!-- Weekly Summary Card -->
+        <div class="mt-auto p-gutter-md rounded-md bg-light-surface border border-light-outline-variant flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">This week</span>
+          <p id="sidebar-summary" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+            4 events &amp; 3 open tasks
+          </p>
+        </div>
+      </aside>
+
+      <!-- Center Main Month Grid -->
+      <main class="flex-1 flex flex-col min-w-0 bg-light-surface">
+        <!-- Weekday Headers -->
+        <div class="grid grid-cols-7 border-b border-light-outline-variant bg-light-surface">
+          <div class="py-gutter-sm px-gutter-md text-left border-r border-light-outline-variant">
+            <span class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Sun</span>
+          </div>
+          <div class="py-gutter-sm px-gutter-md text-left border-r border-light-outline-variant">
+            <span class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Mon</span>
+          </div>
+          <div class="py-gutter-sm px-gutter-md text-left border-r border-light-outline-variant">
+            <span class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Tue</span>
+          </div>
+          <div class="py-gutter-sm px-gutter-md text-left border-r border-light-outline-variant">
+            <span class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Wed</span>
+          </div>
+          <div class="py-gutter-sm px-gutter-md text-left border-r border-light-outline-variant">
+            <span class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Thu</span>
+          </div>
+          <div class="py-gutter-sm px-gutter-md text-left border-r border-light-outline-variant">
+            <span class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Fri</span>
+          </div>
+          <div class="py-gutter-sm px-gutter-md text-left">
+            <span class="font-label text-label-sm text-light-on-surface-variant uppercase" data-design-text-token="label-sm">Sat</span>
+          </div>
+        </div>
+
+        <!-- 7x5 Month Cells Grid -->
+        <div id="month-grid" class="flex-1 grid grid-cols-7 auto-rows-fr">
+          <!-- Populated by JS -->
+        </div>
+      </main>
+
+      <!-- Persistent Right Day Drawer -->
+      <aside id="day-drawer" aria-label="Selected day agenda and tasks" class="w-72 shrink-0 bg-light-surface-container-low border-l border-light-outline-variant flex flex-col">
+        <!-- Drawer Header -->
+        <div class="p-gutter-lg border-b border-light-outline-variant bg-light-surface flex items-start justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-sm">
+              <h2 id="drawer-date-title" class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Monday, Dec 7</h2>
+              <span id="drawer-today-badge" class="px-gutter-sm py-gutter-2xs rounded-full bg-primary-soft text-on-primary-soft font-label text-label-sm" data-design-text-token="label-sm">Today</span>
+            </div>
+            <p id="drawer-date-subtitle" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">2 events · 2 tasks</p>
+          </div>
+
+          <button id="drawer-open-modal-btn" type="button" aria-label="Open full creation dialog for selected day" class="inline-flex items-center justify-center w-8 h-8 rounded-md text-light-primary hover:bg-primary-soft transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md">open_in_new</span>
+          </button>
+        </div>
+
+        <!-- Inline Quick Add for Selected Day -->
+        <form id="quick-add-form" class="p-gutter-lg border-b border-light-outline-variant bg-light-surface flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <div class="inline-flex rounded-sm bg-light-surface-container-low p-gutter-2xs border border-light-outline-variant">
+              <button type="button" id="quick-type-task" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface text-light-primary font-label text-label-sm transition-colors duration-state-change">
+                <span data-design-text-token="label-sm">Task</span>
+              </button>
+              <button type="button" id="quick-type-event" class="px-gutter-sm py-gutter-xs rounded-sm text-light-on-surface-variant font-label text-label-sm transition-colors duration-state-change">
+                <span data-design-text-token="label-sm">Event</span>
+              </button>
+            </div>
+            <select id="quick-category" aria-label="Category" class="rounded-sm border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-sm py-gutter-xs pl-gutter-sm pr-6 focus:border-light-primary focus:ring-light-primary">
+              <option value="work">Work &amp; Team</option>
+              <option value="study">Study &amp; Classes</option>
+              <option value="personal">Personal</option>
+            </select>
+          </div>
+
+          <div class="flex items-center gap-gutter-xs">
+            <input id="quick-title-input" type="text" placeholder="Add task for Dec 7..." required class="flex-1 min-w-0 px-gutter-md py-gutter-sm rounded-md border border-light-outline-variant bg-light-surface text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-sm focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+            <button type="submit" aria-label="Quick add item" class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-light-primary text-light-on-primary hover:bg-light-primary-container shrink-0 transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-sm">add</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Drawer Scrollable Content -->
+        <div class="flex-1 overflow-y-auto p-gutter-lg flex flex-col gap-gutter-xl">
+          <!-- Tasks Section -->
+          <section class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <h3 class="font-headline text-title-sm text-light-on-surface" data-design-text-token="title-sm">Tasks</h3>
+              <span id="drawer-tasks-count" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">0/0</span>
+            </div>
+            <div id="drawer-tasks-list" class="flex flex-col gap-gutter-xs">
+              <!-- Populated by JS -->
+            </div>
+          </section>
+
+          <!-- Events Section -->
+          <section class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <h3 class="font-headline text-title-sm text-light-on-surface" data-design-text-token="title-sm">Schedule</h3>
+              <span id="drawer-events-count" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums" data-design-text-token="mono-sm">0</span>
+            </div>
+            <div id="drawer-events-list" class="flex flex-col gap-gutter-sm">
+              <!-- Populated by JS -->
+            </div>
+          </section>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Create Event / Task Modal -->
+  <dialog id="create-item-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="modal-standard-01-title" aria-describedby="modal-standard-01-desc" class="w-full max-w-md rounded-lg bg-light-surface border border-light-outline-variant shadow-xl p-0 backdrop:bg-light-on-surface/30">
+    <form id="modal-create-form">
+      <header class="flex items-start justify-between gap-gutter-md px-gutter-xl pt-gutter-lg pb-gutter-md border-b border-light-outline-variant">
+        <div>
+          <h2 id="modal-standard-01-title" class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">New calendar item</h2>
+          <p id="modal-standard-01-desc" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Create an event or task for any day.</p>
+        </div>
+        <button id="close-modal-btn" type="button" aria-label="Close dialog" class="inline-flex items-center justify-center w-8 h-8 rounded-md text-light-on-surface-variant hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-title-sm">close</span>
+        </button>
+      </header>
+
+      <div class="px-gutter-xl py-gutter-lg flex flex-col gap-gutter-md">
+        <!-- Event vs Task Segmented Control -->
+        <div class="grid grid-cols-2 p-gutter-xs rounded-md bg-light-surface-container-low border border-light-outline-variant gap-gutter-xs">
+          <button type="button" id="modal-tab-event" class="py-gutter-xs rounded-sm bg-light-surface text-light-primary border border-light-outline-variant font-label text-label-md transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Event</span>
+          </button>
+          <button type="button" id="modal-tab-task" class="py-gutter-xs rounded-sm text-light-on-surface-variant font-label text-label-md transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Task</span>
+          </button>
+        </div>
+
+        <!-- Title -->
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Title</span>
+          <input id="modal-title-input" type="text" placeholder="e.g., Product Sprint Sync or Submit Lab 4" required class="w-full px-gutter-md py-gutter-sm rounded-md border border-light-outline-variant bg-light-surface text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+        </label>
+
+        <!-- Date & Time Row -->
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Date</span>
+            <input id="modal-date-input" type="date" required class="w-full px-gutter-md py-gutter-sm rounded-md border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-sm tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+          </label>
+
+          <label id="modal-time-wrapper" class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Time</span>
+            <input id="modal-time-input" type="time" value="10:00" class="w-full px-gutter-md py-gutter-sm rounded-md border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-sm tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+          </label>
+        </div>
+
+        <!-- Calendar Category -->
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Calendar</span>
+          <select id="modal-category-input" class="w-full px-gutter-md py-gutter-sm rounded-md border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+            <option value="work">Work &amp; Team</option>
+            <option value="study">Study &amp; Classes</option>
+            <option value="personal">Personal</option>
+          </select>
+        </label>
+
+        <!-- Notes / Location -->
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Location or notes</span>
+          <input id="modal-notes-input" type="text" placeholder="Optional room, link, or checklist note" class="w-full px-gutter-md py-gutter-sm rounded-md border border-light-outline-variant bg-light-surface text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-sm focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+        </label>
+      </div>
+
+      <footer class="flex items-center justify-end gap-gutter-sm px-gutter-xl py-gutter-md bg-light-surface-container-low border-t border-light-outline-variant">
+        <button id="cancel-modal-btn" type="button" class="px-gutter-lg py-gutter-sm rounded-md bg-light-surface text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Cancel</span>
+        </button>
+        <button type="submit" class="px-gutter-lg py-gutter-sm rounded-md bg-light-primary text-light-on-primary hover:bg-light-primary-container">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Save to calendar</span>
+        </button>
+      </footer>
+    </form>
+  </dialog>
+
+  <script>
+    (function () {
+      const TODAY_STR = '2026-12-07';
+      let currentYear = 2026;
+      let currentMonth = 11; // 0-indexed: 11 = December
+      let selectedDate = TODAY_STR;
+      let searchQuery = '';
+      let quickType = 'task';
+      let modalType = 'event';
+
+      const activeCalendars = new Set(['work', 'study', 'personal']);
+      let showTasks = true;
+
+      const items = [
+        // Dec 1
+        { id: '1', type: 'event', date: '2026-12-01', time: '09:30', endTime: '10:15', title: 'Design Systems Standup', category: 'work', notes: 'Studio B / Meet' },
+        { id: '2', type: 'task', date: '2026-12-01', title: 'Review CS 302 lecture notes', category: 'study', done: true },
+        // Dec 2
+        { id: '3', type: 'event', date: '2026-12-02', time: '14:00', endTime: '15:30', title: 'Linear Algebra Seminar', category: 'study', notes: 'Hall 402' },
+        { id: '4', type: 'task', date: '2026-12-02', title: 'Book dentist checkup', category: 'personal', done: true },
+        // Dec 3
+        { id: '5', type: 'event', date: '2026-12-03', time: '11:00', endTime: '12:00', title: 'Q4 Roadmap Review', category: 'work', notes: 'Product Team' },
+        { id: '6', type: 'task', date: '2026-12-03', title: 'Submit Problem Set 7', category: 'study', done: true },
+        // Dec 4
+        { id: '7', type: 'event', date: '2026-12-04', time: '18:00', endTime: '19:00', title: 'Evening Run & Mobility', category: 'personal', notes: 'River Trail' },
+        // Dec 7 (Today)
+        { id: '8', type: 'event', date: '2026-12-07', time: '09:00', endTime: '09:45', title: 'Weekly Product Sync', category: 'work', notes: 'Room 3A · Video' },
+        { id: '9', type: 'event', date: '2026-12-07', time: '13:30', endTime: '15:00', title: 'HCI Studio Critique', category: 'study', notes: 'Design Lab 2' },
+        { id: '10', type: 'task', date: '2026-12-07', title: 'Finalize Q4 sprint deck', category: 'work', done: false },
+        { id: '11', type: 'task', date: '2026-12-07', title: 'Read Ch. 6 Interaction Design', category: 'study', done: false },
+        { id: '12', type: 'task', date: '2026-12-07', title: 'Pick up groceries', category: 'personal', done: true },
+        // Dec 8
+        { id: '13', type: 'event', date: '2026-12-08', time: '10:30', endTime: '11:30', title: 'Prototype Sync', category: 'work', notes: 'Zoom Link' },
+        { id: '14', type: 'task', date: '2026-12-08', title: 'Upload lab dataset', category: 'study', done: false },
+        // Dec 9
+        { id: '15', type: 'event', date: '2026-12-09', time: '15:00', endTime: '16:00', title: 'Study Group: Algorithms', category: 'study', notes: 'Library 3F' },
+        { id: '16', type: 'event', date: '2026-12-09', time: '19:00', endTime: '20:30', title: 'Dinner with Maya', category: 'personal', notes: 'Osteria' },
+        // Dec 10
+        { id: '17', type: 'task', date: '2026-12-10', title: 'Send invoice to finance', category: 'work', done: false },
+        { id: '18', type: 'event', date: '2026-12-10', time: '11:00', endTime: '12:00', title: '1:1 with Engineering Lead', category: 'work', notes: 'Desk 4' },
+        // Dec 11
+        { id: '19', type: 'event', date: '2026-12-11', time: '13:00', endTime: '14:30', title: 'Final Project Demo', category: 'study', notes: 'Auditorium B' },
+        { id: '20', type: 'task', date: '2026-12-11', title: 'Prepare demo slides', category: 'study', done: false },
+        // Dec 14
+        { id: '21', type: 'event', date: '2026-12-14', time: '09:30', endTime: '10:30', title: 'Sprint Planning', category: 'work', notes: 'Main Conf' },
+        { id: '22', type: 'task', date: '2026-12-14', title: 'Renew transit pass', category: 'personal', done: false },
+        // Dec 16
+        { id: '23', type: 'event', date: '2026-12-16', time: '16:00', endTime: '17:00', title: 'Office Hours', category: 'study', notes: 'Prof. Lin' },
+        // Dec 18
+        { id: '24', type: 'event', date: '2026-12-18', time: '12:00', endTime: '13:30', title: 'Team Holiday Lunch', category: 'work', notes: 'Downtown' },
+        { id: '25', type: 'task', date: '2026-12-18', title: 'Wrap gifts for family', category: 'personal', done: false },
+        // Dec 21
+        { id: '26', type: 'event', date: '2026-12-21', time: '10:00', endTime: '11:00', title: 'Year-End Retro', category: 'work', notes: 'Remote' },
+        // Dec 24
+        { id: '27', type: 'event', date: '2026-12-24', time: '17:30', endTime: '20:00', title: 'Family Dinner', category: 'personal', notes: 'Home' }
+      ];
+
+      const CATEGORY_META = {
+        work: {
+          label: 'Work & Team',
+          pillBg: 'bg-primary-soft',
+          pillText: 'text-on-primary-soft',
+          dotBg: 'bg-light-primary-container',
+          border: 'border-light-primary'
+        },
+        study: {
+          label: 'Study & Classes',
+          pillBg: 'bg-secondary-soft',
+          pillText: 'text-on-secondary-soft',
+          dotBg: 'bg-light-secondary',
+          border: 'border-light-secondary'
+        },
+        personal: {
+          label: 'Personal',
+          pillBg: 'bg-tertiary-soft',
+          pillText: 'text-on-tertiary-soft',
+          dotBg: 'bg-light-tertiary',
+          border: 'border-light-tertiary'
+        }
+      };
+
+      const MONTH_NAMES = [
+        'January', 'February', 'March', 'April', 'May', 'June',
+        'July', 'August', 'September', 'October', 'November', 'December'
+      ];
+      const WEEKDAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+      const SHORT_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+      function pad2(n) {
+        return String(n).padStart(2, '0');
+      }
+
+      function toDateStr(year, month, day) {
+        return `${year}-${pad2(month + 1)}-${pad2(day)}`;
+      }
+
+      function formatShortTime(timeStr) {
+        if (!timeStr) return '';
+        const [hStr, mStr] = timeStr.split(':');
+        let h = parseInt(hStr, 10);
+        const suffix = h >= 12 ? 'p' : 'a';
+        h = h % 12 || 12;
+        return mStr === '00' ? `${h}${suffix}` : `${h}:${mStr}${suffix}`;
+      }
+
+      function formatLongTime(timeStr) {
+        if (!timeStr) return '';
+        const [hStr, mStr] = timeStr.split(':');
+        let h = parseInt(hStr, 10);
+        const suffix = h >= 12 ? 'PM' : 'AM';
+        h = h % 12 || 12;
+        return `${h}:${mStr} ${suffix}`;
+      }
+
+      function getFilteredItemsForDate(dateStr) {
+        return items.filter(item => {
+          if (item.date !== dateStr) return false;
+          if (!activeCalendars.has(item.category)) return false;
+          if (item.type === 'task' && !showTasks) return false;
+          if (searchQuery && !item.title.toLowerCase().includes(searchQuery.toLowerCase())) return false;
+          return true;
+        });
+      }
+
+      function renderMiniCalendar() {
+        const labelEl = document.getElementById('mini-month-label');
+        const gridEl = document.getElementById('mini-calendar-grid');
+        labelEl.textContent = `${MONTH_NAMES[currentMonth]} ${currentYear}`;
+        gridEl.innerHTML = '';
+
+        const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+        const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+        const prevMonthDays = new Date(currentYear, currentMonth, 0).getDate();
+
+        for (let i = 0; i < 35; i++) {
+          let cellYear = currentYear;
+          let cellMonth = currentMonth;
+          let dayNum;
+          let isCurrentMonth = true;
+
+          if (i < firstDay) {
+            dayNum = prevMonthDays - firstDay + 1 + i;
+            cellMonth = currentMonth - 1;
+            if (cellMonth < 0) { cellMonth = 11; cellYear--; }
+            isCurrentMonth = false;
+          } else if (i >= firstDay + daysInMonth) {
+            dayNum = i - (firstDay + daysInMonth) + 1;
+            cellMonth = currentMonth + 1;
+            if (cellMonth > 11) { cellMonth = 0; cellYear++; }
+            isCurrentMonth = false;
+          } else {
+            dayNum = i - firstDay + 1;
+          }
+
+          const dateStr = toDateStr(cellYear, cellMonth, dayNum);
+          const isToday = dateStr === TODAY_STR;
+          const isSelected = dateStr === selectedDate;
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = dayNum;
+          btn.className = 'w-6 h-6 mx-auto rounded-full font-body text-body-sm flex items-center justify-center transition-colors duration-state-change ';
+          if (isToday) {
+            btn.className += 'bg-light-primary text-light-on-primary font-semibold';
+          } else if (isSelected) {
+            btn.className += 'bg-primary-soft text-on-primary-soft font-semibold';
+          } else if (isCurrentMonth) {
+            btn.className += 'text-light-on-surface hover:bg-light-surface-container';
+          } else {
+            btn.className += 'text-light-on-surface-variant hover:bg-light-surface-container';
+          }
+
+          btn.addEventListener('click', () => {
+            selectedDate = dateStr;
+            renderAll();
+          });
+
+          gridEl.appendChild(btn);
+        }
+      }
+
+      function renderMonthGrid() {
+        const monthLabel = document.getElementById('current-month-label');
+        monthLabel.textContent = `${MONTH_NAMES[currentMonth]} ${currentYear}`;
+
+        const gridEl = document.getElementById('month-grid');
+        gridEl.innerHTML = '';
+
+        const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+        const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+        const prevMonthDays = new Date(currentYear, currentMonth, 0).getDate();
+        const totalCells = firstDay + daysInMonth > 35 ? 42 : 35;
+
+        for (let i = 0; i < totalCells; i++) {
+          let cellYear = currentYear;
+          let cellMonth = currentMonth;
+          let dayNum;
+          let isCurrentMonth = true;
+
+          if (i < firstDay) {
+            dayNum = prevMonthDays - firstDay + 1 + i;
+            cellMonth = currentMonth - 1;
+            if (cellMonth < 0) { cellMonth = 11; cellYear--; }
+            isCurrentMonth = false;
+          } else if (i >= firstDay + daysInMonth) {
+            dayNum = i - (firstDay + daysInMonth) + 1;
+            cellMonth = currentMonth + 1;
+            if (cellMonth > 11) { cellMonth = 0; cellYear++; }
+            isCurrentMonth = false;
+          } else {
+            dayNum = i - firstDay + 1;
+          }
+
+          const dateStr = toDateStr(cellYear, cellMonth, dayNum);
+          const isToday = dateStr === TODAY_STR;
+          const isSelected = dateStr === selectedDate;
+          const isRightEdge = (i % 7) === 6;
+
+          const cell = document.createElement('div');
+          cell.className = 'group min-h-28 p-gutter-sm border-b border-light-outline-variant flex flex-col gap-gutter-xs cursor-pointer transition-colors duration-state-change ';
+          if (!isRightEdge) cell.className += 'border-r ';
+          if (isSelected) {
+            cell.className += 'bg-primary-soft/30 ';
+          } else if (!isCurrentMonth) {
+            cell.className += 'bg-light-surface-dim/50 hover:bg-light-surface-container-low ';
+          } else {
+            cell.className += 'bg-light-surface hover:bg-light-surface-container-low ';
+          }
+
+          // Top row: Day number + hover quick-add button
+          const topRow = document.createElement('div');
+          topRow.className = 'flex items-center justify-between gap-gutter-xs';
+
+          const dayBadge = document.createElement('span');
+          dayBadge.className = 'inline-flex items-center justify-center w-6 h-6 rounded-full font-headline text-label-md tabular-nums ';
+          if (isToday) {
+            dayBadge.className += 'bg-light-primary text-light-on-primary';
+          } else if (isSelected) {
+            dayBadge.className += 'bg-primary-soft text-on-primary-soft';
+          } else if (isCurrentMonth) {
+            dayBadge.className += 'text-light-on-surface';
+          } else {
+            dayBadge.className += 'text-light-on-surface-variant';
+          }
+          dayBadge.textContent = dayNum === 1 ? `${SHORT_MONTHS[cellMonth]} 1` : String(dayNum);
+          if (dayNum === 1) {
+            dayBadge.className = dayBadge.className.replace('w-6', 'px-gutter-xs');
+          }
+
+          const addBtn = document.createElement('button');
+          addBtn.type = 'button';
+          addBtn.ariaLabel = `Add event or task on ${dateStr}`;
+          addBtn.className = 'opacity-0 group-hover:opacity-100 focus:opacity-100 w-5 h-5 rounded-sm inline-flex items-center justify-center text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary transition-opacity duration-state-change';
+          addBtn.innerHTML = '<span class="material-symbols-outlined text-body-md">add</span>';
+          addBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            selectedDate = dateStr;
+            openModal(dateStr, 'event');
+          });
+
+          topRow.appendChild(dayBadge);
+          topRow.appendChild(addBtn);
+          cell.appendChild(topRow);
+
+          // Items list (events + tasks, max 3 visible + overflow count)
+          const dayItems = getFilteredItemsForDate(dateStr);
+          const listWrap = document.createElement('div');
+          listWrap.className = 'flex flex-col gap-gutter-xs min-w-0';
+
+          const maxVisible = 3;
+          dayItems.slice(0, maxVisible).forEach(item => {
+            const meta = CATEGORY_META[item.category];
+            if (item.type === 'event') {
+              const pill = document.createElement('div');
+              pill.className = `px-gutter-xs py-gutter-2xs rounded-sm ${meta.pillBg} ${meta.pillText} flex items-center gap-gutter-xs min-w-0`;
+              const timeSpan = document.createElement('span');
+              timeSpan.className = 'font-mono text-mono-sm shrink-0 tabular-nums';
+              timeSpan.textContent = formatShortTime(item.time);
+              const titleSpan = document.createElement('span');
+              titleSpan.className = 'font-body text-body-sm truncate';
+              titleSpan.textContent = item.title;
+              pill.appendChild(timeSpan);
+              pill.appendChild(titleSpan);
+              listWrap.appendChild(pill);
+            } else {
+              const taskRow = document.createElement('label');
+              taskRow.className = 'px-gutter-xs py-gutter-2xs rounded-sm bg-light-surface-container-low border border-light-outline-variant flex items-center gap-gutter-xs min-w-0 cursor-pointer hover:bg-light-surface-container';
+              taskRow.addEventListener('click', (e) => e.stopPropagation());
+
+              const cb = document.createElement('input');
+              cb.type = 'checkbox';
+              cb.checked = !!item.done;
+              cb.className = 'w-3.5 h-3.5 rounded-sm border-light-outline text-light-primary focus:ring-light-primary shrink-0';
+              cb.addEventListener('change', () => {
+                item.done = cb.checked;
+                renderAll();
+              });
+
+              const titleSpan = document.createElement('span');
+              titleSpan.className = `font-body text-body-sm truncate ${item.done ? 'line-through text-light-on-surface-variant' : 'text-light-on-surface'}`;
+              titleSpan.textContent = item.title;
+
+              taskRow.appendChild(cb);
+              taskRow.appendChild(titleSpan);
+              listWrap.appendChild(taskRow);
+            }
+          });
+
+          if (dayItems.length > maxVisible) {
+            const moreBtn = document.createElement('button');
+            moreBtn.type = 'button';
+            moreBtn.className = 'text-left px-gutter-xs font-label text-label-sm text-light-primary hover:underline';
+            moreBtn.textContent = `+${dayItems.length - maxVisible} more`;
+            listWrap.appendChild(moreBtn);
+          }
+
+          cell.appendChild(listWrap);
+          cell.addEventListener('click', () => {
+            selectedDate = dateStr;
+            renderAll();
+          });
+
+          gridEl.appendChild(cell);
+        }
+      }
+
+      function renderDayDrawer() {
+        const [y, m, d] = selectedDate.split('-').map(Number);
+        const dateObj = new Date(y, m - 1, d);
+        const weekday = WEEKDAY_NAMES[dateObj.getDay()];
+        const monthShort = SHORT_MONTHS[m - 1];
+
+        document.getElementById('drawer-date-title').textContent = `${weekday}, ${monthShort} ${d}`;
+        document.getElementById('quick-title-input').placeholder = `Add ${quickType} for ${monthShort} ${d}...`;
+
+        const todayBadge = document.getElementById('drawer-today-badge');
+        if (selectedDate === TODAY_STR) {
+          todayBadge.classList.remove('hidden');
+        } else {
+          todayBadge.classList.add('hidden');
+        }
+
+        const dayItems = getFilteredItemsForDate(selectedDate);
+        const dayTasks = dayItems.filter(i => i.type === 'task');
+        const dayEvents = dayItems.filter(i => i.type === 'event').sort((a, b) => (a.time || '').localeCompare(b.time || ''));
+
+        document.getElementById('drawer-date-subtitle').textContent = `${dayEvents.length} event${dayEvents.length === 1 ? '' : 's'} · ${dayTasks.length} task${dayTasks.length === 1 ? '' : 's'}`;
+
+        const doneCount = dayTasks.filter(t => t.done).length;
+        document.getElementById('drawer-tasks-count').textContent = `${doneCount}/${dayTasks.length}`;
+        document.getElementById('drawer-events-count').textContent = String(dayEvents.length);
+
+        const tasksListEl = document.getElementById('drawer-tasks-list');
+        tasksListEl.innerHTML = '';
+
+        if (dayTasks.length === 0) {
+          const empty = document.createElement('p');
+          empty.className = 'font-body text-body-sm text-light-outline py-gutter-sm';
+          empty.textContent = 'No tasks scheduled for this day.';
+          tasksListEl.appendChild(empty);
+        } else {
+          dayTasks.forEach(task => {
+            const meta = CATEGORY_META[task.category];
+            const row = document.createElement('div');
+            row.className = 'group flex items-center justify-between gap-gutter-sm p-gutter-sm rounded-md bg-light-surface border border-light-outline-variant hover:border-light-outline transition-colors duration-state-change';
+
+            const label = document.createElement('label');
+            label.className = 'flex items-center gap-gutter-sm flex-1 min-w-0 cursor-pointer';
+
+            const cb = document.createElement('input');
+            cb.type = 'checkbox';
+            cb.checked = !!task.done;
+            cb.className = 'w-4 h-4 rounded-sm border-light-outline text-light-primary focus:ring-light-primary shrink-0';
+            cb.addEventListener('change', () => {
+              task.done = cb.checked;
+              renderAll();
+            });
+
+            const text = document.createElement('span');
+            text.className = `font-body text-body-sm truncate ${task.done ? 'line-through text-light-outline' : 'text-light-on-surface'}`;
+            text.textContent = task.title;
+
+            label.appendChild(cb);
+            label.appendChild(text);
+
+            const rightControls = document.createElement('div');
+            rightControls.className = 'flex items-center gap-gutter-xs shrink-0';
+
+            const dot = document.createElement('span');
+            dot.className = `w-2 h-2 rounded-full ${meta.dotBg}`;
+            dot.title = meta.label;
+
+            const delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.ariaLabel = `Delete task ${task.title}`;
+            delBtn.className = 'opacity-0 group-hover:opacity-100 text-light-outline hover:text-light-error transition-opacity duration-state-change';
+            delBtn.innerHTML = '<span class="material-symbols-outlined text-body-md">delete</span>';
+            delBtn.addEventListener('click', () => {
+              const idx = items.findIndex(x => x.id === task.id);
+              if (idx !== -1) items.splice(idx, 1);
+              renderAll();
+            });
+
+            rightControls.appendChild(dot);
+            rightControls.appendChild(delBtn);
+
+            row.appendChild(label);
+            row.appendChild(rightControls);
+            tasksListEl.appendChild(row);
+          });
+        }
+
+        const eventsListEl = document.getElementById('drawer-events-list');
+        eventsListEl.innerHTML = '';
+
+        if (dayEvents.length === 0) {
+          const empty = document.createElement('p');
+          empty.className = 'font-body text-body-sm text-light-outline py-gutter-sm';
+          empty.textContent = 'No events scheduled for this day.';
+          eventsListEl.appendChild(empty);
+        } else {
+          dayEvents.forEach(ev => {
+            const meta = CATEGORY_META[ev.category];
+            const card = document.createElement('div');
+            card.className = 'group p-gutter-md rounded-md bg-light-surface border border-light-outline-variant flex flex-col gap-gutter-xs';
+
+            const top = document.createElement('div');
+            top.className = 'flex items-start justify-between gap-gutter-sm';
+
+            const badge = document.createElement('span');
+            badge.className = `px-gutter-sm py-gutter-2xs rounded-sm ${meta.pillBg} ${meta.pillText} font-label text-label-sm`;
+            badge.textContent = meta.label;
+
+            const delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.ariaLabel = `Delete event ${ev.title}`;
+            delBtn.className = 'opacity-0 group-hover:opacity-100 text-light-outline hover:text-light-error transition-opacity duration-state-change';
+            delBtn.innerHTML = '<span class="material-symbols-outlined text-body-md">delete</span>';
+            delBtn.addEventListener('click', () => {
+              const idx = items.findIndex(x => x.id === ev.id);
+              if (idx !== -1) items.splice(idx, 1);
+              renderAll();
+            });
+
+            top.appendChild(badge);
+            top.appendChild(delBtn);
+
+            const title = document.createElement('h4');
+            title.className = 'font-headline text-title-sm text-light-on-surface';
+            title.textContent = ev.title;
+
+            const timeLine = document.createElement('div');
+            timeLine.className = 'flex items-center gap-gutter-xs font-mono text-mono-sm text-light-on-surface-variant tabular-nums';
+            timeLine.innerHTML = `<span class="material-symbols-outlined text-body-sm" aria-hidden="true">schedule</span><span>${formatLongTime(ev.time)}${ev.endTime ? ' – ' + formatLongTime(ev.endTime) : ''}</span>`;
+
+            card.appendChild(top);
+            card.appendChild(title);
+            card.appendChild(timeLine);
+
+            if (ev.notes) {
+              const notes = document.createElement('p');
+              notes.className = 'font-body text-body-sm text-light-outline';
+              notes.textContent = ev.notes;
+              card.appendChild(notes);
+            }
+
+            eventsListEl.appendChild(card);
+          });
+        }
+      }
+
+      function updateSidebarSummary() {
+        const openTasks = items.filter(i => i.type === 'task' && !i.done).length;
+        const totalEvents = items.filter(i => i.type === 'event').length;
+        document.getElementById('sidebar-summary').textContent = `${totalEvents} events · ${openTasks} open tasks`;
+      }
+
+      function renderAll() {
+        renderMiniCalendar();
+        renderMonthGrid();
+        renderDayDrawer();
+        updateSidebarSummary();
+      }
+
+      // Modal logic
+      const modal = document.getElementById('create-item-modal');
+      const modalTabEvent = document.getElementById('modal-tab-event');
+      const modalTabTask = document.getElementById('modal-tab-task');
+      const modalTimeWrapper = document.getElementById('modal-time-wrapper');
+
+      function setModalType(type) {
+        modalType = type;
+        if (type === 'event') {
+          modalTabEvent.className = 'py-gutter-xs rounded-sm bg-light-surface text-light-primary border border-light-outline-variant font-label text-label-md transition-colors duration-state-change';
+          modalTabTask.className = 'py-gutter-xs rounded-sm text-light-on-surface-variant font-label text-label-md transition-colors duration-state-change';
+          modalTimeWrapper.classList.remove('hidden');
+        } else {
+          modalTabTask.className = 'py-gutter-xs rounded-sm bg-light-surface text-light-primary border border-light-outline-variant font-label text-label-md transition-colors duration-state-change';
+          modalTabEvent.className = 'py-gutter-xs rounded-sm text-light-on-surface-variant font-label text-label-md transition-colors duration-state-change';
+          modalTimeWrapper.classList.add('hidden');
+        }
+      }
+
+      function openModal(dateStr, type) {
+        document.getElementById('modal-date-input').value = dateStr || selectedDate;
+        document.getElementById('modal-title-input').value = '';
+        document.getElementById('modal-notes-input').value = '';
+        setModalType(type || 'event');
+        modal.showModal();
+      }
+
+      modalTabEvent.addEventListener('click', () => setModalType('event'));
+      modalTabTask.addEventListener('click', () => setModalType('task'));
+      document.getElementById('open-create-modal-btn').addEventListener('click', () => openModal(selectedDate, 'event'));
+      document.getElementById('drawer-open-modal-btn').addEventListener('click', () => openModal(selectedDate, 'event'));
+      document.getElementById('close-modal-btn').addEventListener('click', () => modal.close());
+      document.getElementById('cancel-modal-btn').addEventListener('click', () => modal.close());
+
+      document.getElementById('modal-create-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const title = document.getElementById('modal-title-input').value.trim();
+        const date = document.getElementById('modal-date-input').value;
+        const time = document.getElementById('modal-time-input').value;
+        const category = document.getElementById('modal-category-input').value;
+        const notes = document.getElementById('modal-notes-input').value.trim();
+        if (!title || !date) return;
+
+        items.push({
+          id: String(Date.now()),
+          type: modalType,
+          date,
+          time: modalType === 'event' ? time : undefined,
+          title,
+          category,
+          notes,
+          done: false
+        });
+        selectedDate = date;
+        modal.close();
+        renderAll();
+      });
+
+      // Quick add form in Day Drawer
+      const quickTypeTask = document.getElementById('quick-type-task');
+      const quickTypeEvent = document.getElementById('quick-type-event');
+
+      function setQuickType(type) {
+        quickType = type;
+        if (type === 'task') {
+          quickTypeTask.className = 'px-gutter-sm py-gutter-xs rounded-sm bg-light-surface text-light-primary font-label text-label-sm transition-colors duration-state-change';
+          quickTypeEvent.className = 'px-gutter-sm py-gutter-xs rounded-sm text-light-on-surface-variant font-label text-label-sm transition-colors duration-state-change';
+        } else {
+          quickTypeEvent.className = 'px-gutter-sm py-gutter-xs rounded-sm bg-light-surface text-light-primary font-label text-label-sm transition-colors duration-state-change';
+          quickTypeTask.className = 'px-gutter-sm py-gutter-xs rounded-sm text-light-on-surface-variant font-label text-label-sm transition-colors duration-state-change';
+        }
+        renderDayDrawer();
+      }
+
+      quickTypeTask.addEventListener('click', () => setQuickType('task'));
+      quickTypeEvent.addEventListener('click', () => setQuickType('event'));
+
+      document.getElementById('quick-add-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = document.getElementById('quick-title-input');
+        const title = input.value.trim();
+        const category = document.getElementById('quick-category').value;
+        if (!title) return;
+
+        items.push({
+          id: String(Date.now()),
+          type: quickType,
+          date: selectedDate,
+          time: quickType === 'event' ? '12:00' : undefined,
+          title,
+          category,
+          done: false
+        });
+        input.value = '';
+        renderAll();
+      });
+
+      // Navigation & Filters
+      document.getElementById('today-btn').addEventListener('click', () => {
+        currentYear = 2026;
+        currentMonth = 11;
+        selectedDate = TODAY_STR;
+        renderAll();
+      });
+
+      function shiftMonth(delta) {
+        currentMonth += delta;
+        if (currentMonth < 0) { currentMonth = 11; currentYear--; }
+        if (currentMonth > 11) { currentMonth = 0; currentYear++; }
+        renderAll();
+      }
+
+      document.getElementById('prev-month-btn').addEventListener('click', () => shiftMonth(-1));
+      document.getElementById('next-month-btn').addEventListener('click', () => shiftMonth(1));
+      document.getElementById('mini-prev-btn').addEventListener('click', () => shiftMonth(-1));
+      document.getElementById('mini-next-btn').addEventListener('click', () => shiftMonth(1));
+
+      document.getElementById('toggle-sidebar-btn').addEventListener('click', () => {
+        const sb = document.getElementById('left-sidebar');
+        sb.classList.toggle('md:flex');
+      });
+
+      document.getElementById('search-input').addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderAll();
+      });
+
+      document.querySelectorAll('.cal-filter').forEach(cb => {
+        cb.addEventListener('change', () => {
+          if (cb.checked) activeCalendars.add(cb.value);
+          else activeCalendars.delete(cb.value);
+          renderAll();
+        });
+      });
+
+      document.getElementById('show-tasks-filter').addEventListener('change', (e) => {
+        showTasks = e.target.checked;
+        renderAll();
+      });
+
+      renderAll();
+    })();
+  </script>
+
+
+</body></html>

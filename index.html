@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Daygrid — Month Calendar</title>
+    <meta
+      name="description"
+      content="A clean tri-zone month, week, and day calendar with integrated daily tasks, category filters, and quick-add agenda drawer."
+    />
+    <meta property="og:title" content="Daygrid — Month Calendar" />
+    <meta
+      property="og:description"
+      content="A clean tri-zone month, week, and day calendar with integrated daily tasks, category filters, and quick-add agenda drawer."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/index.css" />
+  </head>
+  <body
+    class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-primary-soft selection:text-on-primary-soft"
+  >
+    <div class="min-h-screen flex flex-col bg-light-surface">
+      <!-- Top Utility Header -->
+      <header
+        class="sticky top-0 z-20 h-14 px-gutter-lg bg-light-surface border-b border-light-outline-variant flex items-center justify-between gap-gutter-md lg:gap-gutter-lg"
+      >
+        <!-- Left: Brand & Nav -->
+        <div class="flex items-center gap-gutter-sm sm:gap-gutter-md min-w-0">
+          <button
+            id="toggle-sidebar-btn"
+            type="button"
+            aria-label="Toggle calendar sidebar"
+            class="inline-flex items-center justify-center w-9 h-9 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change shrink-0"
+          >
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+          </button>
+
+          <div class="flex items-center gap-gutter-sm pr-gutter-xs sm:pr-gutter-sm shrink-0">
+            <div
+              class="w-8 h-8 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0"
+            >
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_month</span>
+            </div>
+            <span class="font-headline text-title-md text-light-on-surface tracking-tight whitespace-nowrap">
+              Daygrid
+            </span>
+          </div>
+
+          <div class="h-5 w-px bg-light-outline-variant hidden sm:block shrink-0"></div>
+
+          <button
+            id="today-btn"
+            type="button"
+            class="inline-flex items-center justify-center h-9 px-gutter-md rounded-md bg-light-surface text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change shrink-0"
+          >
+            <span class="font-label text-label-lg whitespace-nowrap">Today</span>
+          </button>
+
+          <div class="flex items-center gap-gutter-xs shrink-0">
+            <button
+              id="prev-month-btn"
+              type="button"
+              aria-label="Previous period"
+              class="inline-flex items-center justify-center w-9 h-9 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change"
+            >
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_left</span>
+            </button>
+            <button
+              id="next-month-btn"
+              type="button"
+              aria-label="Next period"
+              class="inline-flex items-center justify-center w-9 h-9 rounded-md text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change"
+            >
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+            </button>
+          </div>
+
+          <h1
+            id="current-month-label"
+            class="font-headline text-title-md sm:text-headline-md text-light-on-surface whitespace-nowrap truncate"
+          >
+            December 2026
+          </h1>
+        </div>
+
+        <!-- Right: Search, View Switcher, Create -->
+        <div class="flex items-center gap-gutter-sm sm:gap-gutter-md shrink-0">
+          <div class="relative hidden lg:flex items-center w-60">
+            <span
+              class="material-symbols-outlined text-title-sm text-light-on-surface-variant absolute left-gutter-md pointer-events-none"
+              aria-hidden="true"
+            >search</span>
+            <input
+              id="search-input"
+              type="search"
+              placeholder="Search events & tasks"
+              aria-label="Search events and tasks"
+              class="w-full pl-9 pr-gutter-md py-gutter-xs rounded-md border border-light-outline-variant bg-light-surface-container-low text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-sm focus:bg-light-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none"
+            />
+          </div>
+
+          <!-- View Switcher -->
+          <div
+            id="view-switcher"
+            class="hidden sm:flex items-center p-gutter-xs rounded-md bg-light-surface-container-low border border-light-outline-variant gap-gutter-xs"
+            role="group"
+            aria-label="Calendar view"
+          >
+            <button
+              type="button"
+              data-view="month"
+              aria-pressed="true"
+              class="px-gutter-md py-gutter-xs rounded-sm bg-light-surface text-light-primary border border-light-outline-variant font-label text-label-md transition-colors duration-state-change ease-state-change whitespace-nowrap shrink-0"
+            >
+              Month
+            </button>
+            <button
+              type="button"
+              data-view="week"
+              aria-pressed="false"
+              class="px-gutter-md py-gutter-xs rounded-sm text-light-on-surface-variant hover:text-light-on-surface border border-transparent font-label text-label-md transition-colors duration-state-change ease-state-change whitespace-nowrap shrink-0"
+            >
+              Week
+            </button>
+            <button
+              type="button"
+              data-view="day"
+              aria-pressed="false"
+              class="px-gutter-md py-gutter-xs rounded-sm text-light-on-surface-variant hover:text-light-on-surface border border-transparent font-label text-label-md transition-colors duration-state-change ease-state-change whitespace-nowrap shrink-0"
+            >
+              Day
+            </button>
+          </div>
+
+          <button
+            id="toggle-drawer-btn"
+            type="button"
+            aria-label="Toggle day agenda drawer"
+            class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-md border border-light-outline-variant bg-light-surface text-light-on-surface-variant hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change"
+          >
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">view_sidebar</span>
+          </button>
+
+          <button
+            id="open-create-modal-btn"
+            type="button"
+            class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md sm:px-gutter-lg py-gutter-sm rounded-md bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change shrink-0"
+          >
+            <span class="material-symbols-outlined text-title-sm" aria-hidden="true">add</span>
+            <span class="font-label text-label-lg whitespace-nowrap">Create</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Tri-Zone Body -->
+      <div class="flex-1 flex min-h-0 relative">
+        <!-- Mobile Backdrop for Left Sidebar -->
+        <div
+          id="mobile-sidebar-backdrop"
+          class="hidden fixed inset-0 z-30 bg-light-on-surface/30 md:hidden"
+          aria-hidden="true"
+        ></div>
+
+        <!-- Left Collapsible Sidebar -->
+        <aside
+          id="left-sidebar"
+          class="w-52 shrink-0 bg-light-surface-container-low border-r border-light-outline-variant p-gutter-md hidden md:flex flex-col gap-gutter-xl"
+        >
+          <!-- Mini Calendar -->
+          <section aria-label="Mini month calendar" class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <h2 id="mini-month-label" class="font-headline text-title-sm text-light-on-surface">
+                December 2026
+              </h2>
+              <div class="flex items-center gap-gutter-xs">
+                <button
+                  id="mini-prev-btn"
+                  type="button"
+                  aria-label="Previous mini month"
+                  class="w-6 h-6 inline-flex items-center justify-center rounded-sm text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change"
+                >
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">chevron_left</span>
+                </button>
+                <button
+                  id="mini-next-btn"
+                  type="button"
+                  aria-label="Next mini month"
+                  class="w-6 h-6 inline-flex items-center justify-center rounded-sm text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change"
+                >
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">chevron_right</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-7 text-center gap-y-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant">S</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant">M</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant">T</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant">W</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant">T</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant">F</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant">S</span>
+            </div>
+            <div
+              id="mini-calendar-grid"
+              class="grid grid-cols-7 text-center gap-y-gutter-xs tabular-nums"
+            ></div>
+          </section>
+
+          <div class="h-px bg-light-outline-variant"></div>
+
+          <!-- My Calendars Filter -->
+          <fieldset class="flex flex-col gap-gutter-sm">
+            <legend class="font-headline text-title-sm text-light-on-surface mb-gutter-xs">
+              My calendars
+            </legend>
+
+            <label
+              class="flex items-center justify-between gap-gutter-sm py-gutter-xs px-gutter-sm rounded-sm hover:bg-light-surface-container cursor-pointer transition-colors duration-state-change"
+            >
+              <span class="flex items-center gap-gutter-sm">
+                <input
+                  type="checkbox"
+                  class="cal-filter w-4 h-4 rounded-sm border-light-primary text-light-primary focus:ring-light-primary"
+                  value="work"
+                  checked
+                />
+                <span class="font-body text-body-md text-light-on-surface">Work &amp; Team</span>
+              </span>
+              <span
+                class="w-2.5 h-2.5 rounded-full bg-light-primary-container shrink-0"
+                aria-hidden="true"
+              ></span>
+            </label>
+
+            <label
+              class="flex items-center justify-between gap-gutter-sm py-gutter-xs px-gutter-sm rounded-sm hover:bg-light-surface-container cursor-pointer transition-colors duration-state-change"
+            >
+              <span class="flex items-center gap-gutter-sm">
+                <input
+                  type="checkbox"
+                  class="cal-filter w-4 h-4 rounded-sm border-light-secondary text-light-secondary focus:ring-light-secondary"
+                  value="study"
+                  checked
+                />
+                <span class="font-body text-body-md text-light-on-surface">Study &amp; Classes</span>
+              </span>
+              <span
+                class="w-2.5 h-2.5 rounded-full bg-light-secondary shrink-0"
+                aria-hidden="true"
+              ></span>
+            </label>
+
+            <label
+              class="flex items-center justify-between gap-gutter-sm py-gutter-xs px-gutter-sm rounded-sm hover:bg-light-surface-container cursor-pointer transition-colors duration-state-change"
+            >
+              <span class="flex items-center gap-gutter-sm">
+                <input
+                  type="checkbox"
+                  class="cal-filter w-4 h-4 rounded-sm border-light-tertiary text-light-tertiary focus:ring-light-tertiary"
+                  value="personal"
+                  checked
+                />
+                <span class="font-body text-body-md text-light-on-surface">Personal</span>
+              </span>
+              <span
+                class="w-2.5 h-2.5 rounded-full bg-light-tertiary shrink-0"
+                aria-hidden="true"
+              ></span>
+            </label>
+
+            <label
+              class="flex items-center justify-between gap-gutter-sm py-gutter-xs px-gutter-sm rounded-sm hover:bg-light-surface-container cursor-pointer transition-colors duration-state-change"
+            >
+              <span class="flex items-center gap-gutter-sm">
+                <input
+                  type="checkbox"
+                  id="show-tasks-filter"
+                  class="w-4 h-4 rounded-sm border-light-outline text-light-on-surface focus:ring-light-primary"
+                  value="tasks"
+                  checked
+                />
+                <span class="font-body text-body-md text-light-on-surface">Daily tasks</span>
+              </span>
+              <span
+                class="material-symbols-outlined text-body-md text-light-on-surface-variant"
+                aria-hidden="true"
+              >check_box</span>
+            </label>
+          </fieldset>
+
+          <!-- Weekly Summary Card -->
+          <div
+            class="mt-auto p-gutter-md rounded-md bg-light-surface border border-light-outline-variant flex flex-col gap-gutter-xs"
+          >
+            <span class="font-label text-label-sm text-light-on-surface-variant uppercase">
+              This week
+            </span>
+            <p
+              id="sidebar-summary"
+              class="font-body text-body-sm text-light-on-surface-variant tabular-nums"
+            >
+              0 events · 0 open tasks
+            </p>
+          </div>
+        </aside>
+
+        <!-- Center Main Calendar Viewport -->
+        <main id="main-calendar-view" class="flex-1 flex flex-col min-w-0 bg-light-surface">
+          <!-- Rendered dynamically by /src/app.js for Month, Week, or Day -->
+        </main>
+
+        <!-- Mobile Backdrop for Day Drawer -->
+        <div
+          id="mobile-drawer-backdrop"
+          class="hidden fixed inset-0 z-30 bg-light-on-surface/30 lg:hidden"
+          aria-hidden="true"
+        ></div>
+
+        <!-- Persistent Right Day Drawer -->
+        <aside
+          id="day-drawer"
+          aria-label="Selected day agenda and tasks"
+          class="w-72 shrink-0 bg-light-surface-container-low border-l border-light-outline-variant hidden lg:flex flex-col"
+        >
+          <!-- Drawer Header -->
+          <div
+            class="p-gutter-lg border-b border-light-outline-variant bg-light-surface flex items-start justify-between gap-gutter-sm"
+          >
+            <div class="flex flex-col gap-gutter-xs min-w-0">
+              <div class="flex items-center gap-gutter-sm flex-wrap">
+                <h2 id="drawer-date-title" class="font-headline text-title-md text-light-on-surface">
+                  Monday, Dec 7
+                </h2>
+                <span
+                  id="drawer-today-badge"
+                  class="px-gutter-sm py-gutter-2xs rounded-full bg-primary-soft text-on-primary-soft font-label text-label-sm"
+                >
+                  Today
+                </span>
+              </div>
+              <p
+                id="drawer-date-subtitle"
+                class="font-body text-body-sm text-light-on-surface-variant tabular-nums"
+              >
+                0 events · 0 tasks
+              </p>
+            </div>
+
+            <div class="flex items-center gap-gutter-xs shrink-0">
+              <button
+                id="drawer-open-modal-btn"
+                type="button"
+                aria-label="Open full creation dialog for selected day"
+                class="inline-flex items-center justify-center w-8 h-8 rounded-md text-light-primary hover:bg-primary-soft transition-colors duration-state-change"
+              >
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+              </button>
+              <button
+                id="close-mobile-drawer-btn"
+                type="button"
+                aria-label="Close day drawer"
+                class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-md text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change"
+              >
+                <span class="material-symbols-outlined text-title-sm" aria-hidden="true">close</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Inline Quick Add for Selected Day -->
+          <form
+            id="quick-add-form"
+            class="p-gutter-lg border-b border-light-outline-variant bg-light-surface flex flex-col gap-gutter-sm"
+          >
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <div
+                class="inline-flex rounded-sm bg-light-surface-container-low p-gutter-2xs border border-light-outline-variant"
+              >
+                <button
+                  type="button"
+                  id="quick-type-task"
+                  class="px-gutter-sm py-gutter-xs rounded-sm bg-light-surface text-light-primary font-label text-label-sm transition-colors duration-state-change"
+                >
+                  Task
+                </button>
+                <button
+                  type="button"
+                  id="quick-type-event"
+                  class="px-gutter-sm py-gutter-xs rounded-sm text-light-on-surface-variant font-label text-label-sm transition-colors duration-state-change"
+                >
+                  Event
+                </button>
+              </div>
+              <select
+                id="quick-category"
+                aria-label="Category"
+                class="rounded-sm border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-sm py-gutter-xs pl-gutter-sm pr-6 focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none"
+              >
+                <option value="work">Work &amp; Team</option>
+                <option value="study">Study &amp; Classes</option>
+                <option value="personal">Personal</option>
+              </select>
+            </div>
+
+            <div class="flex items-center gap-gutter-xs">
+              <input
+                id="quick-title-input"
+                type="text"
+                placeholder="Add task for Dec 7..."
+                required
+                class="flex-1 min-w-0 px-gutter-md py-gutter-sm rounded-md border border-light-outline-variant bg-light-surface text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-sm focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none"
+              />
+              <button
+                type="submit"
+                aria-label="Quick add item"
+                class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-light-primary text-light-on-primary hover:bg-light-primary-container shrink-0 transition-colors duration-state-change"
+              >
+                <span class="material-symbols-outlined text-title-sm" aria-hidden="true">add</span>
+              </button>
+            </div>
+          </form>
+
+          <!-- Drawer Scrollable Content -->
+          <div class="flex-1 overflow-y-auto p-gutter-lg flex flex-col gap-gutter-xl">
+            <section class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <h3 class="font-headline text-title-sm text-light-on-surface">Tasks</h3>
+                <span
+                  id="drawer-tasks-count"
+                  class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums"
+                >0/0</span>
+              </div>
+              <div id="drawer-tasks-list" class="flex flex-col gap-gutter-xs"></div>
+            </section>
+
+            <section class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <h3 class="font-headline text-title-sm text-light-on-surface">Schedule</h3>
+                <span
+                  id="drawer-events-count"
+                  class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums"
+                >0</span>
+              </div>
+              <div id="drawer-events-list" class="flex flex-col gap-gutter-sm"></div>
+            </section>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- Create / Edit Event & Task Modal -->
+    <dialog
+      id="create-item-modal"
+      aria-labelledby="modal-standard-01-title"
+      aria-describedby="modal-standard-01-desc"
+      class="w-full max-w-md m-auto rounded-lg bg-light-surface border border-light-outline-variant shadow-xl p-0 backdrop:bg-light-on-surface/30"
+    >
+      <form id="modal-create-form">
+        <header
+          class="flex items-start justify-between gap-gutter-md px-gutter-xl pt-gutter-lg pb-gutter-md border-b border-light-outline-variant"
+        >
+          <div>
+            <h2 id="modal-standard-01-title" class="font-headline text-title-md text-light-on-surface">
+              New calendar item
+            </h2>
+            <p id="modal-standard-01-desc" class="font-body text-body-sm text-light-on-surface-variant">
+              Create an event or task for any day.
+            </p>
+          </div>
+          <button
+            id="close-modal-btn"
+            type="button"
+            aria-label="Close dialog"
+            class="inline-flex items-center justify-center w-8 h-8 rounded-md text-light-on-surface-variant hover:bg-light-surface-container transition-colors duration-state-change"
+          >
+            <span class="material-symbols-outlined text-title-sm" aria-hidden="true">close</span>
+          </button>
+        </header>
+
+        <div class="px-gutter-xl py-gutter-lg flex flex-col gap-gutter-md">
+          <!-- Event vs Task Segmented Control -->
+          <div
+            class="grid grid-cols-2 p-gutter-xs rounded-md bg-light-surface-container-low border border-light-outline-variant gap-gutter-xs"
+          >
+            <button
+              type="button"
+              id="modal-tab-event"
+              class="py-gutter-xs rounded-sm bg-light-surface text-light-primary border border-light-outline-variant font-label text-label-md transition-colors duration-state-change"
+            >
+              Event
+            </button>
+            <button
+              type="button"
+              id="modal-tab-task"
+              class="py-gutter-xs rounded-sm text-light-on-surface-variant border border-transparent font-label text-label-md transition-colors duration-state-change"
+            >
+              Task
+            </button>
+          </div>
+
+          <!-- Title -->
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface-variant">Title</span>
+            <input
+              id="modal-title-input"
+              type="text"
+              placeholder="e.g., Product Sprint Sync or Submit Lab 4"
+              required
+              class="w-full px-gutter-md py-gutter-sm rounded-md border border-light-outline-variant bg-light-surface text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none"
+            />
+          </label>
+
+          <!-- Date & Time Row -->
+          <div id="modal-datetime-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface-variant">Date</span>
+              <input
+                id="modal-date-input"
+                type="date"
+                required
+                class="w-full px-gutter-md py-gutter-sm rounded-md border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-sm tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none"
+              />
+            </label>
+
+            <label id="modal-time-wrapper" class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface-variant">Start</span>
+              <input
+                id="modal-time-input"
+                type="time"
+                value="10:00"
+                class="w-full px-gutter-md py-gutter-sm rounded-md border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-sm tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none"
+              />
+            </label>
+
+            <label id="modal-endtime-wrapper" class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface-variant">End</span>
+              <input
+                id="modal-endtime-input"
+                type="time"
+                value="11:00"
+                class="w-full px-gutter-md py-gutter-sm rounded-md border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-sm tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none"
+              />
+            </label>
+          </div>
+
+          <!-- Calendar Category -->
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface-variant">Calendar</span>
+            <select
+              id="modal-category-input"
+              class="w-full px-gutter-md py-gutter-sm rounded-md border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none"
+            >
+              <option value="work">Work &amp; Team</option>
+              <option value="study">Study &amp; Classes</option>
+              <option value="personal">Personal</option>
+            </select>
+          </label>
+
+          <!-- Notes / Location -->
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface-variant">Location or notes</span>
+            <input
+              id="modal-notes-input"
+              type="text"
+              placeholder="Optional room, link, or checklist note"
+              class="w-full px-gutter-md py-gutter-sm rounded-md border border-light-outline-variant bg-light-surface text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-sm focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none"
+            />
+          </label>
+        </div>
+
+        <footer
+          class="flex items-center justify-between gap-gutter-sm px-gutter-xl py-gutter-md bg-light-surface-container-low border-t border-light-outline-variant"
+        >
+          <div>
+            <button
+              id="delete-modal-btn"
+              type="button"
+              class="hidden px-gutter-md py-gutter-sm rounded-md text-light-error hover:bg-light-error-container/50 font-label text-label-lg transition-colors duration-state-change"
+            >
+              Delete
+            </button>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <button
+              id="cancel-modal-btn"
+              type="button"
+              class="px-gutter-lg py-gutter-sm rounded-md bg-light-surface text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container font-label text-label-lg transition-colors duration-state-change"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              class="px-gutter-lg py-gutter-sm rounded-md bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg transition-colors duration-state-change"
+            >
+              Save to calendar
+            </button>
+          </div>
+        </footer>
+      </form>
+    </dialog>
+
+    <script type="module" src="/src/app.js"></script>
+  </body>
+</html>

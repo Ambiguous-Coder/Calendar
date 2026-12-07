@@ -1,0 +1,8 @@
+{
+  "name": "Daygrid",
+  "description": "A clean tri-zone month, week, and day calendar with integrated daily tasks, category filters, and quick-add agenda drawer.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
